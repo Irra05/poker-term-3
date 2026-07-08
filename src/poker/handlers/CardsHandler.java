@@ -1,21 +1,20 @@
 package poker.handlers;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 import poker.types.PokerCard;
 
 public class CardsHandler {
 	
-	private List<PokerCard> cards = new ArrayList<PokerCard>();
+	private SortedSet<PokerCard> cards = new TreeSet<PokerCard>();
 	
 	public CardsHandler(PokerCard[] hand) {
 		if(hand.length != 2)
 			throw new IllegalArgumentException("Expected 2 cards. Found: " + hand.length);
 		
-		cards.add(hand[0]);
-		cards.add(hand[1]);
+		cards.addAll(Arrays.asList(hand));
 	}
 	
 	public void addTableCard(PokerCard newCard) {

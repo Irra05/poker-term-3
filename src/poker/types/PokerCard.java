@@ -1,9 +1,11 @@
 package poker.types;
 
+import java.util.Objects;
+
 import common.types.Card;
 import common.types.Suit;
 
-public record PokerCard(int number, Suit suit) implements Card {
+public record PokerCard(int number, Suit suit) implements Card, Comparable<PokerCard> {
 
 	public PokerCard {
 		if(number < 1 || number > 13)
@@ -48,6 +50,31 @@ public record PokerCard(int number, Suit suit) implements Card {
 		default: throw new RuntimeException("How did you reach here???");
 		}
 		return "" + number + " " + suitEmoji;
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(number, suit);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		PokerCard other = (PokerCard) obj;
+		return number == other.number && suit == other.suit;
+	}
+
+	@Override
+	public int compareTo(PokerCard other) {
+		if(this.number != other.number)
+			return this.number - other.number;
+		else
+			return this.suit.compareTo(other.suit);
 	}
 
 }
